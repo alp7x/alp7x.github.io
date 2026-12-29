@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Hub</title>
+<meta name="description" content="Alışkanlıklar, zaman takibi, yapılacaklar listesi ve günlük tutma; gizlilik odaklı tek bir Android uygulamasında.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230E1A1D%22/%3E%3Cpath%20d%3D%22M11.50%2C31.55%20L17.34%2C36.81%20L25.91%2C27.29%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M17.34%2C36.81%20L24.09%2C42.89%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M11.50%2C31.55%20L20.90%2C21.11%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M30.51%2C31.55%20L36.34%2C36.81%20L45.74%2C26.37%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M36.34%2C36.81%20L43.10%2C42.89%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M39.91%2C21.11%20L52.50%2C32.45%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M11.50%2C31.55%20L17.34%2C36.81%20L25.91%2C27.29%22%20stroke%3D%22%2342E3CE%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M30.51%2C31.55%20L36.34%2C36.81%20L45.74%2C26.37%22%20stroke%3D%22%2342E3CE%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F4F6F5; --surface: #FFFFFF; --text: #1B2422; --muted: #4F5E5B;
+    --accent: #007A7A; --rule: #C5D1CE; --tint: rgba(0, 122, 122, 0.10);
+    --logo-letters: #2C6C64; --logo-ticks: #0FAE9A;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0E1A1D; --surface: #14242A; --text: #E3ECEA; --muted: #A3B5B1;
+      --accent: #42E3CE; --rule: #2E444A; --tint: rgba(66, 227, 206, 0.12);
+      --logo-letters: #4E978D; --logo-ticks: #42E3CE;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .bar { max-width: 720px; margin: 0 auto; padding: 16px 16px 0; display: flex; justify-content: flex-end; }
+  .lang { position: relative; }
+  .lang summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border: 1px solid var(--rule); border-radius: 8px;
+    font-size: 0.9rem; color: var(--text); background: transparent;
+  }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary:hover { background: var(--tint); }
+  .lang summary svg { width: 17px; height: 17px; fill: currentColor; opacity: 0.9; }
+  .lang summary .chev { width: 15px; height: 15px; opacity: 0.65; margin-left: -2px; transition: transform 0.15s; }
+  .lang[open] summary .chev { transform: rotate(180deg); }
+  .lang-menu {
+    position: absolute; right: 0; top: calc(100% + 6px); min-width: 156px;
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+    padding: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); z-index: 10; text-align: left;
+  }
+  .lang-menu a, .lang-menu span {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 12px; border-radius: 8px; font-size: 0.92rem; text-decoration: none; color: var(--text);
+  }
+  .lang-menu a:hover { background: var(--tint); }
+  .lang-menu .current { background: var(--tint); color: var(--accent); font-weight: 500; }
+  main { max-width: 520px; margin: 0 auto; padding: 56px 20px 64px; text-align: center; }
+  .mark { width: 112px; height: auto; display: block; margin: 0 auto 14px; }
+  h1 { font-size: 2rem; font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 8px; }
+  .tagline { font-size: 1rem; color: var(--muted); max-width: 420px; margin: 0 auto 28px; }
+  a { color: var(--accent); }
+  .badge { margin: 0 0 22px; }
+  .badge img { display: inline-block; }
+  .links { color: var(--muted); margin: 0; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<div class="bar">
+<details class="lang">
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>Türkçe<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></summary>
+<div class="lang-menu" role="menu">
+<a href="../">English</a>
+<span class="current" aria-current="page">Türkçe<span>✓</span></span>
+</div>
+</details>
+</div>
+<main>
+<svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240.33 147.30"><path d="M20.95,71.48 L49.19,96.91 L90.67,50.83" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M49.19,96.91 L81.89,126.35" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20.95,71.48 L66.45,20.95" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M112.95,71.48 L141.19,96.91 L186.69,46.37" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M141.19,96.91 L173.89,126.35" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M158.45,20.95 L219.39,75.82" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20.95,71.48 L49.19,96.91 L90.67,50.83" stroke="var(--logo-ticks)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M112.95,71.48 L141.19,96.91 L186.69,46.37" stroke="var(--logo-ticks)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+<h1>Focus Hub</h1>
+<p class="tagline">Alışkanlıklar, zaman takibi, yapılacaklar listesi ve günlük tutma; gizlilik odaklı tek bir Android uygulamasında.</p>
+<p class="badge"><a href="https://play.google.com/store/apps/details?id=com.alp7x.focushub"><img src="google-play-badge.svg" alt="Google Play'den indir" width="200" height="59"></a></p>
+<p class="links"><a href="../privacy/tr/">Gizlilik politikası</a> · <a href="mailto:alparslansakci@gmail.com">İletişim</a></p>
+</main>
+<script>document.addEventListener('click',e=>{document.querySelectorAll('details.lang[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});</script>
+</body>
+</html>

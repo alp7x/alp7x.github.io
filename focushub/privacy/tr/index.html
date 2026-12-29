@@ -9,22 +9,46 @@
 <style>
   :root {
     --bg: #F4F6F5; --surface: #FFFFFF; --text: #1B2422; --muted: #4F5E5B;
-    --accent: #007A7A; --rule: #DCE3E1;
+    --accent: #007A7A; --rule: #DCE3E1; --border: #C5D1CE; --tint: rgba(0, 122, 122, 0.10);
+    --logo-letters: #2C6C64; --logo-ticks: #0FAE9A;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #0E1A1D; --surface: #14242A; --text: #E3ECEA; --muted: #A3B5B1;
-            --accent: #42E3CE; --rule: #24383D; }
+            --accent: #42E3CE; --rule: #24383D; --border: #2E444A; --tint: rgba(66, 227, 206, 0.12);
+            --logo-letters: #4E978D; --logo-ticks: #42E3CE; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
          font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  .bar { max-width: 720px; margin: 0 auto; padding: 16px 16px 0; display: flex; justify-content: flex-end; }
+  .lang { position: relative; }
+  .lang summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 0.9rem; color: var(--text); background: transparent;
+  }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary:hover { background: var(--tint); }
+  .lang summary svg { width: 17px; height: 17px; fill: currentColor; opacity: 0.9; }
+  .lang summary .chev { width: 15px; height: 15px; opacity: 0.65; margin-left: -2px; transition: transform 0.15s; }
+  .lang[open] summary .chev { transform: rotate(180deg); }
+  .lang-menu {
+    position: absolute; right: 0; top: calc(100% + 6px); min-width: 156px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); z-index: 10; text-align: left;
+  }
+  .lang-menu a, .lang-menu span {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 12px; border-radius: 8px; font-size: 0.92rem; text-decoration: none; color: var(--text);
+  }
+  .lang-menu a:hover { background: var(--tint); }
+  .lang-menu .current { background: var(--tint); color: var(--accent); font-weight: 500; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; }
   header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
-  .icon { width: 56px; height: 56px; flex: none; }
-  h1 { font-size: 1.7rem; line-height: 1.25; margin: 0; }
+  .mark { width: 52px; height: auto; flex: none; }
+  h1 { font-size: 1.75rem; font-weight: 400; line-height: 1.25; margin: 0; }
   .date { color: var(--muted); margin: 0 0 28px; font-size: 0.95rem; }
-  .lang { font-size: 0.9rem; color: var(--muted); margin: 0 0 20px; }
-  .lang strong { color: var(--text); font-weight: 600; }
   h2 { font-size: 1.15rem; margin: 32px 0 8px; padding-top: 20px; border-top: 1px solid var(--rule); }
   .summary { background: var(--surface); border-left: 4px solid var(--accent);
              padding: 16px 20px; border-radius: 8px; }
@@ -36,10 +60,18 @@
 </style>
 </head>
 <body>
+<div class="bar">
+<details class="lang">
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>Türkçe<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></summary>
+<div class="lang-menu" role="menu">
+<a href="../">English</a>
+<span class="current" aria-current="page">Türkçe<span>✓</span></span>
+</div>
+</details>
+</div>
 <main>
-<nav class="lang" aria-label="Dil"><a href="../">English</a> · <strong>Türkçe</strong></nav>
 <header>
-<svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0E1A1D"/><path d="M11.50,31.55 L17.34,36.81 L25.91,27.29" stroke="#4E978D" fill="none" stroke-width="4.96" stroke-linecap="square" stroke-linejoin="miter"/><path d="M17.34,36.81 L24.09,42.89" stroke="#4E978D" fill="none" stroke-width="4.96" stroke-linecap="square" stroke-linejoin="miter"/><path d="M11.50,31.55 L20.90,21.11" stroke="#4E978D" fill="none" stroke-width="4.96" stroke-linecap="square" stroke-linejoin="miter"/><path d="M30.51,31.55 L36.34,36.81 L45.74,26.37" stroke="#4E978D" fill="none" stroke-width="4.96" stroke-linecap="square" stroke-linejoin="miter"/><path d="M36.34,36.81 L43.10,42.89" stroke="#4E978D" fill="none" stroke-width="4.96" stroke-linecap="square" stroke-linejoin="miter"/><path d="M39.91,21.11 L52.50,32.45" stroke="#4E978D" fill="none" stroke-width="4.96" stroke-linecap="square" stroke-linejoin="miter"/><path d="M11.50,31.55 L17.34,36.81 L25.91,27.29" stroke="#42E3CE" fill="none" stroke-width="4.96" stroke-linecap="square" stroke-linejoin="miter"/><path d="M30.51,31.55 L36.34,36.81 L45.74,26.37" stroke="#42E3CE" fill="none" stroke-width="4.96" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+<svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240.33 147.30"><path d="M20.95,71.48 L49.19,96.91 L90.67,50.83" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M49.19,96.91 L81.89,126.35" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20.95,71.48 L66.45,20.95" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M112.95,71.48 L141.19,96.91 L186.69,46.37" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M141.19,96.91 L173.89,126.35" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M158.45,20.95 L219.39,75.82" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20.95,71.48 L49.19,96.91 L90.67,50.83" stroke="var(--logo-ticks)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M112.95,71.48 L141.19,96.91 L186.69,46.37" stroke="var(--logo-ticks)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/></svg>
 <h1>Focus Hub Gizlilik Politikası</h1>
 </header>
 <p class="date">Yürürlük tarihi: 8 Aralık 2026</p>
@@ -98,5 +130,6 @@
 
 <footer>Focus Hub, alp7x tarafından geliştirildi</footer>
 </main>
+<script>document.addEventListener('click',e=>{document.querySelectorAll('details.lang[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});</script>
 </body>
 </html>
