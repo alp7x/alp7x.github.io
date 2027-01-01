@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidade do Focus Hub</title>
+<meta name="description" content="Como o Focus Hub lida com suas informações: tudo o que você cria fica no seu celular e nunca é compartilhado com o desenvolvedor nem com terceiros.">
+<link rel="alternate" hreflang="de" href="https://alp7x.github.io/focushub/privacy/de/">
+<link rel="alternate" hreflang="en" href="https://alp7x.github.io/focushub/privacy/">
+<link rel="alternate" hreflang="es-ES" href="https://alp7x.github.io/focushub/privacy/es-es/">
+<link rel="alternate" hreflang="es-419" href="https://alp7x.github.io/focushub/privacy/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://alp7x.github.io/focushub/privacy/pt-br/">
+<link rel="alternate" hreflang="pt-PT" href="https://alp7x.github.io/focushub/privacy/pt-pt/">
+<link rel="alternate" hreflang="tr" href="https://alp7x.github.io/focushub/privacy/tr/">
+<link rel="alternate" hreflang="ja" href="https://alp7x.github.io/focushub/privacy/ja/">
+<link rel="alternate" hreflang="ko" href="https://alp7x.github.io/focushub/privacy/ko/">
+<link rel="alternate" hreflang="x-default" href="https://alp7x.github.io/focushub/privacy/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230E1A1D%22/%3E%3Cpath%20d%3D%22M11.50%2C31.55%20L17.34%2C36.81%20L25.91%2C27.29%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M17.34%2C36.81%20L24.09%2C42.89%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M11.50%2C31.55%20L20.90%2C21.11%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M30.51%2C31.55%20L36.34%2C36.81%20L45.74%2C26.37%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M36.34%2C36.81%20L43.10%2C42.89%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M39.91%2C21.11%20L52.50%2C32.45%22%20stroke%3D%22%234E978D%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M11.50%2C31.55%20L17.34%2C36.81%20L25.91%2C27.29%22%20stroke%3D%22%2342E3CE%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3Cpath%20d%3D%22M30.51%2C31.55%20L36.34%2C36.81%20L45.74%2C26.37%22%20stroke%3D%22%2342E3CE%22%20fill%3D%22none%22%20stroke-width%3D%224.96%22%20stroke-linecap%3D%22square%22%20stroke-linejoin%3D%22miter%22/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F4F6F5; --surface: #FFFFFF; --text: #1B2422; --muted: #4F5E5B;
+    --accent: #007A7A; --rule: #DCE3E1; --border: #C5D1CE; --tint: rgba(0, 122, 122, 0.10);
+    --logo-letters: #2C6C64; --logo-ticks: #0FAE9A;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0E1A1D; --surface: #14242A; --text: #E3ECEA; --muted: #A3B5B1;
+            --accent: #42E3CE; --rule: #24383D; --border: #2E444A; --tint: rgba(66, 227, 206, 0.12);
+            --logo-letters: #4E978D; --logo-ticks: #42E3CE; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .bar { max-width: 720px; margin: 0 auto; padding: 16px 16px 0; display: flex; justify-content: flex-end; }
+  .lang { position: relative; }
+  .lang summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border: 1px solid var(--border); border-radius: 8px;
+    font-size: 0.9rem; color: var(--text); background: transparent;
+  }
+  .lang summary::-webkit-details-marker { display: none; }
+  .lang summary:hover { background: var(--tint); }
+  .lang summary svg { width: 17px; height: 17px; fill: currentColor; opacity: 0.9; }
+  .lang summary .chev { width: 15px; height: 15px; opacity: 0.65; margin-left: -2px; transition: transform 0.15s; }
+  .lang[open] summary .chev { transform: rotate(180deg); }
+  .lang-menu {
+    position: absolute; right: 0; top: calc(100% + 6px); min-width: 224px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18); z-index: 10; text-align: left;
+  }
+  .lang-menu a, .lang-menu span {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 8px 12px; border-radius: 8px; font-size: 0.92rem; text-decoration: none;
+    color: var(--text); white-space: nowrap;
+  }
+  .lang-menu a:hover { background: var(--tint); }
+  .lang-menu .current { background: var(--tint); color: var(--accent); font-weight: 500; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px 16px 64px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .mark { width: 52px; height: auto; flex: none; }
+  h1 { font-size: 1.75rem; font-weight: 400; line-height: 1.25; margin: 0; }
+  .date { color: var(--muted); margin: 0 0 28px; font-size: 0.95rem; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .summary { background: var(--surface); border-left: 4px solid var(--accent);
+             padding: 16px 20px; border-radius: 8px; }
+  .summary p { margin: 0; }
+  ul { padding-left: 1.3em; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<div class="bar">
+<details class="lang">
+<summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>Português (Brasil)<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg></summary>
+<div class="lang-menu" role="menu">
+<a href="../de/">Deutsch</a>
+<a href="../">English</a>
+<a href="../es-es/">Español (España)</a>
+<a href="../es/">Español (Latinoamérica)</a>
+<span class="current" aria-current="page">Português (Brasil)<span>✓</span></span>
+<a href="../pt-pt/">Português (Portugal)</a>
+<a href="../tr/">Türkçe</a>
+<a href="../ja/">日本語</a>
+<a href="../ko/">한국어</a>
+</div>
+</details>
+</div>
+<main>
+<header>
+<svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240.33 147.30"><path d="M20.95,71.48 L49.19,96.91 L90.67,50.83" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M49.19,96.91 L81.89,126.35" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20.95,71.48 L66.45,20.95" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M112.95,71.48 L141.19,96.91 L186.69,46.37" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M141.19,96.91 L173.89,126.35" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M158.45,20.95 L219.39,75.82" stroke="var(--logo-letters)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20.95,71.48 L49.19,96.91 L90.67,50.83" stroke="var(--logo-ticks)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/><path d="M112.95,71.48 L141.19,96.91 L186.69,46.37" stroke="var(--logo-ticks)" fill="none" stroke-width="24.00" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+<h1>Política de privacidade do Focus Hub</h1>
+</header>
+<p class="date">Em vigor a partir de 2 de janeiro de 2027</p>
+
+<div class="summary">
+<p><strong>Em resumo:</strong> Tudo o que você cria no Focus Hub fica no seu celular. Você não precisa de conta, nada vai para a nuvem e o app não coleta dados analíticos. O desenvolvedor nunca vê seus hábitos, tarefas, entradas do diário, registros de humor, notas, imagens ou qualquer outra coisa que você criar. Apenas uma parte do app usa a internet: um anúncio em vídeo opcional, que só é exibido quando você toca para assistir. Nem o Google nem os anunciantes têm acesso ao seu conteúdo.</p>
+</div>
+
+<p>O Focus Hub é um app Android para hábitos, controle de tempo, tarefas, diário, registro de humor e notas. Ele é desenvolvido por uma única pessoa, Alparslan Şakçi (alp7x). Esta política explica o que acontece com suas informações quando você usa o app.</p>
+
+<h2>O que você cria fica no seu celular</h2>
+<ul>
+<li>Seus hábitos, registros de tempo, tarefas, entradas do diário, registros de humor, notas, tags, imagens e configurações ficam salvos apenas no armazenamento privado do app no seu celular.</li>
+<li>As imagens que você adiciona são copiadas para esse armazenamento. O app usa o seletor nativo do Android para você escolhê-las e não pede acesso a toda a sua galeria nem à câmera.</li>
+<li>O Focus Hub não usa o backup na nuvem do Android para o Google Drive. Seus dados só saem do celular das formas descritas abaixo, e apenas quando você decidir.</li>
+</ul>
+
+<h2>Quando seus dados saem do app</h2>
+<ul>
+<li><strong>Backups:</strong> um arquivo de backup é salvo onde você escolher. Os backups automáticos vão para uma pasta que você definir. Se essa pasta for sincronizada por outro serviço, como o Google Drive ou o Syncthing, a política de privacidade desse serviço se aplica às cópias. Você pode proteger seus backups com senha. Assim, ninguém consegue abri-los sem ela, nem mesmo o desenvolvedor. Se você esquecer a senha, não será possível recuperá-la.</li>
+<li><strong>Exportações:</strong> arquivos exportados em Markdown e CSV são salvos onde você escolher.</li>
+<li><strong>Compartilhamento:</strong> um texto ou link que você compartilha de outro app para o Focus Hub é salvo como nota no seu celular. Tudo o que você compartilha a partir do Focus Hub vai apenas para o app que você escolher.</li>
+<li><strong>Troca de celular:</strong> a transferência do Android (por cabo ou entre aparelhos) pode copiar os dados do app diretamente do seu celular antigo para o novo.</li>
+</ul>
+
+<h2>Bloqueio do app</h2>
+<p>Seu PIN, sua senha ou seu padrão fica salvo apenas no seu celular e nunca é enviado para lugar nenhum. Se você esquecer, ninguém consegue recuperar o acesso.</p>
+
+<h2>Permissões</h2>
+<p>O Focus Hub pede apenas as permissões necessárias para cada recurso funcionar: notificações (para lembretes e timers), "Alarmes e lembretes" (para que os lembretes cheguem na hora certa), execução após reiniciar o celular (para reativar os lembretes), vibração, um serviço breve em segundo plano para o toque dos timers, "Acesso ao Não perturbe" (apenas se você permitir que o Pomodoro ative esse modo durante o foco; você concede essa permissão manualmente nas configurações do celular) e acesso à internet, usado apenas para o anúncio em vídeo opcional. Algumas outras permissões não pedem confirmação: faturamento do Google Play (para compras), verificar se o celular está conectado à internet, manter o celular ativo para tarefas rápidas em segundo plano e, para o anúncio em vídeo, o ID de publicidade e informações básicas de status do celular, como o tipo de rede (nunca seu número de telefone nem suas ligações).</p>
+
+<h2>O anúncio em vídeo opcional</h2>
+<p>Você pode liberar o Premium por 24 horas tocando em "Ver anúncio para liberar (24h)". Somente nesse momento o app carrega o SDK do Google Mobile Ads e se conecta aos servidores de anúncios do Google. Ele nunca faz isso em outra ocasião, nem ao abrir o app nem em segundo plano.</p>
+<ul>
+<li>Em nenhum momento o Google ou os anunciantes recebem qualquer conteúdo que você criou no app.</li>
+<li>Para exibir e medir o desempenho do anúncio e prevenir fraudes, o Google coleta dados como seu endereço IP (que pode indicar uma localização aproximada), o ID de publicidade e o ID do conjunto de apps do seu celular, se você assistiu ao anúncio ou tocou nele e informações de diagnóstico. Esses dados são processados pelo Google de acordo com a <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>; veja também <a href="https://policies.google.com/technologies/partner-sites">como o Google usa informações de apps que utilizam seus serviços</a>.</li>
+<li>Se você estiver no Espaço Econômico Europeu, no Reino Unido ou na Suíça, o app pede sua autorização na tela de consentimento do Google antes de carregar um anúncio, e você pode alterar sua escolha depois nas configurações do app.</li>
+<li>Você pode redefinir ou excluir seu ID de publicidade nas configurações do celular.</li>
+<li>Se preferir não ver anúncios, compre o acesso vitalício ou simplesmente não use o passe de 24 horas.</li>
+</ul>
+
+<h2>Google Play</h2>
+<p>As compras (acesso vitalício e gorjetas) são processadas pelo Google Play. O app só fica sabendo se uma compra foi feita; ele nunca vê seus dados de pagamento. Seu status Premium fica salvo no seu celular, e você pode restaurar o acesso vitalício pelo Google Play após reinstalar o app ou em um celular novo. O Focus Hub também pode consultar o Google Play para saber se há uma versão mais recente do app, quando você toca em "Verificar atualizações" ou automaticamente (no máximo uma vez por dia, opção que você pode desativar em Configurações). Ambos os processos passam pelo app da Google Play Store e estão sujeitos à <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a>.</p>
+
+<h2>Crianças</h2>
+<p>O Focus Hub não é direcionado a crianças menores de 13 anos e não coleta intencionalmente informações pessoais de ninguém.</p>
+
+<h2>Como excluir seus dados</h2>
+<p>Todos os seus dados ficam no seu celular, então o controle é seu. Ao excluir itens no app, eles vão para a Lixeira, onde são excluídos permanentemente após 30 dias, ou antes, se você esvaziar a Lixeira. Desinstalar o app ou limpar o armazenamento dele remove tudo, exceto os backups e as exportações que você salvou em outro lugar, que você pode excluir manualmente. O desenvolvedor nunca tem uma cópia dos seus dados, então não há nada que você precise pedir para excluir.</p>
+
+<h2>Alterações nesta política</h2>
+<p>Se esta política mudar, a nova versão será publicada nesta página com uma nova data de vigência.</p>
+
+<h2>Contato</h2>
+<p>Tem alguma dúvida sobre esta política ou sobre sua privacidade? É só escrever para <a href="mailto:alparslansakci@gmail.com">alparslansakci@gmail.com</a>.</p>
+
+<footer>Focus Hub por alp7x</footer>
+</main>
+<script>document.addEventListener('click',e=>{document.querySelectorAll('details.lang[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});</script>
+</body>
+</html>
